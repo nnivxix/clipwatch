@@ -1,0 +1,9 @@
+{
+  "appendFile": "~/Downloads/clipwatch/all.md",
+  "content": "## {timestamp} — {app}\n\n{content}\n\n---\n\n",
+  "onlyApps": [],
+  "match": null,
+  "trim": true,
+  "minLength": 1,
+  "pollMs": 250
+}

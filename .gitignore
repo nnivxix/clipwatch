@@ -1,0 +1,7 @@
+# Build artifacts
+/clipwatch
+*.o
+*.dSYM/
+
+# Captured clipboard output
+all.md
