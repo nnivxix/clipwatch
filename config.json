@@ -1,6 +1,6 @@
 {
   "appendFile": "~/Downloads/clipwatch/all.md",
-  "content": "## {timestamp} — {app}\n\n{content}\n\n---\n\n",
+  "templateFile": "template.md",
   "onlyApps": [],
   "match": null,
   "trim": true,

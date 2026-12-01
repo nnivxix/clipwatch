@@ -7,6 +7,7 @@ import CoreGraphics
 struct Config {
     var appendFile: String = "~/Downloads/clipwatch/all.md"
     var content: String = "## {timestamp} — {app}\n\n{content}\n\n---\n\n"
+    var templateFile: String? = nil
     var onlyApps: [String] = []
     var match: String? = nil
     var trim: Bool = true
@@ -28,6 +29,7 @@ func loadConfig(path: String) -> Config {
     }
     if let v = obj["appendFile"] as? String { cfg.appendFile = v }
     if let v = obj["content"] as? String { cfg.content = v }
+    if let v = obj["templateFile"] as? String { cfg.templateFile = v }
     if let v = obj["onlyApps"] as? [String] { cfg.onlyApps = v }
     if let v = obj["match"] as? String { cfg.match = v }
     if let v = obj["trim"] as? Bool { cfg.trim = v }
@@ -181,6 +183,19 @@ struct Clipwatch {
         }
 
         let cfg = loadConfig(path: configPath)
+        var template = cfg.content
+        if let tf = cfg.templateFile {
+            var tplPath = expand(tf)
+            if !tplPath.hasPrefix("/") {
+                let cfgDir = URL(fileURLWithPath: configPath).deletingLastPathComponent().path
+                tplPath = cfgDir + "/" + tplPath
+            }
+            if let s = try? String(contentsOfFile: tplPath, encoding: .utf8) {
+                template = s
+            } else {
+                FileHandle.standardError.write(Data("warning: could not read template at \(tplPath); falling back to inline content\n".utf8))
+            }
+        }
         let outPath = expand(cfg.appendFile)
         let outURL = URL(fileURLWithPath: outPath)
 
@@ -223,7 +238,7 @@ struct Clipwatch {
             if let pat = cfg.match, text.range(of: pat, options: .regularExpression) == nil { continue }
 
             seq += 1
-            let rendered = render(cfg.content, content: text, app: app, bundle: bundle, seq: seq)
+            let rendered = render(template, content: text, app: app, bundle: bundle, seq: seq)
             let ts = ISO8601DateFormatter().string(from: Date())
 
             if dryRun {

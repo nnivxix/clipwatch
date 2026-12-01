@@ -24,15 +24,32 @@ Stop with `Ctrl+C`.
 
 `config.json`:
 
-| Key          | Meaning                                                           |
-| ------------ | ----------------------------------------------------------------- |
-| `appendFile` | Target file (appended to). `~` is expanded. Parent dir is created.|
-| `content`    | Template for each copy.                                           |
-| `onlyApps`   | Bundle-id allowlist (e.g. `["org.mozilla.firefox"]`). `[]` = any. |
-| `match`      | Optional regex; only write copies whose text matches.             |
-| `trim`       | Trim surrounding whitespace before writing.                       |
-| `minLength`  | Skip copies shorter than this many characters.                    |
-| `pollMs`     | Clipboard poll interval in milliseconds.                          |
+| Key            | Meaning                                                            |
+| -------------- | ------------------------------------------------------------------ |
+| `appendFile`   | Target file (appended to). `~` is expanded. Parent dir is created. |
+| `templateFile` | Path to a template file (read verbatim). Relative paths resolve from the config file's directory. |
+| `content`      | Inline template. Used when `templateFile` is unset or unreadable.  |
+| `onlyApps`     | Bundle-id allowlist (e.g. `["org.mozilla.firefox"]`). `[]` = any.  |
+| `match`        | Optional regex; only write copies whose text matches.              |
+| `trim`         | Trim surrounding whitespace before writing.                        |
+| `minLength`    | Skip copies shorter than this many characters.                     |
+| `pollMs`       | Clipboard poll interval in milliseconds.                           |
+
+### Template file
+
+`templateFile` points at a file whose contents are used as the template, so you
+can edit it as real Markdown instead of escaping newlines in JSON. Relative
+paths resolve from the config file's directory. The repo's `template.md` holds
+the default:
+
+```markdown
+## {timestamp} — {app}
+
+{content}
+
+---
+```
+
 
 ### Placeholders
 
