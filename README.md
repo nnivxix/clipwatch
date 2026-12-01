@@ -10,6 +10,16 @@ a template — into a single file. No permissions required (it polls
 make
 ```
 
+## Setup
+
+The active config and template are intentionally untracked. Create local copies
+from the example files, then edit them to taste:
+
+```sh
+cp config.json.example config.json
+cp template.md.example template.md
+```
+
 ## Run
 
 ```sh
@@ -22,7 +32,7 @@ Stop with `Ctrl+C`.
 
 ## Config
 
-`config.json`:
+`config.json` (copy it from `config.json.example`):
 
 | Key            | Meaning                                                            |
 | -------------- | ------------------------------------------------------------------ |
@@ -39,8 +49,8 @@ Stop with `Ctrl+C`.
 
 `templateFile` points at a file whose contents are used as the template, so you
 can edit it as real Markdown instead of escaping newlines in JSON. Relative
-paths resolve from the config file's directory. The repo's `template.md` holds
-the default:
+paths resolve from the config file's directory. `template.md.example` holds the
+default — copy it to `template.md` and edit that (it is gitignored):
 
 ```markdown
 ## {timestamp} — {app}

@@ -3,5 +3,9 @@
 *.o
 *.dSYM/
 
+# Local user config (copy the matching *.example file)
+/config.json
+/template.md
+
 # Captured clipboard output
 all.md
