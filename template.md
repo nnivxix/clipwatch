@@ -1,0 +1,6 @@
+## {timestamp} — {app}
+
+{content}
+
+---
+
