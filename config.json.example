@@ -1,5 +1,5 @@
 {
-  "appendFile": "~/Downloads/clipwatch/all.md",
+  "appendFile": "~/clip-inbox/all.md",
   "templateFile": "template.md",
   "onlyApps": [],
   "match": null,
